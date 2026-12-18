@@ -5,8 +5,9 @@ proyecto toma el modo semanal de Note Taker (grabarse con pantalla, cámara y
 voz) y lo convierte en otra cosa: una herramienta que **no edita**, sino que
 deja todo listo para que **Claude** haga la edición.
 
-En Note Taker el modo semanal quedó desactivado: `MODOS` en `engine/ajustes.js`
-ya solo acepta `clase`, y después su código sale del repo. Lo que queda para
+En Note Taker el modo semanal ya no está: su código salió de `main` antes de la
+1.0.0, así que las rutas de esta guía (`filmar.js`, `pantalla-semanal.js`,
+`exportar-video.js`…) existen en el tag y no en `main`. Lo que queda para
 partir es el tag **`base-video-para-claude`** (en GitHub; `git fetch --tags`):
 el código del modo entero, sin las claquetas. **`v0.6.1`** es la última versión
 publicada con el modo funcionando de punta a punta: sirve para comparar cuando
@@ -159,8 +160,8 @@ botones: **Copiar el prompt** y **Mostrar la carpeta**.
 Conviene partir del tag **`base-video-para-claude`**, y no de `v0.6.1` ni de
 `main`. Después de `v0.6.1` se quitaron las claquetas, que el proyecto nuevo
 tampoco quiere, y se desactivó el modo semanal en Ajustes sin tocar su código:
-ese estado es el tag. En `main`, más adelante, el código del modo se borra.
-`v0.6.1` queda para comparar.
+ese estado es el tag. Después, en `main`, el código del modo se borró, y la
+1.0.0 ya salió sin él. `v0.6.1` queda para comparar.
 
 ```
 git clone https://github.com/DanielGutierrezB/Note-Taker.git video-para-claude
