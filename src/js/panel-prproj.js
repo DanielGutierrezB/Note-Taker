@@ -1,8 +1,9 @@
 /**
- * panel-prproj.js — El menú de «Generar .prproj».
+ * panel-prproj.js — El panel de «Exportar proyecto».
  *
- * Dos preguntas y un botón. Cuántas capturas hay —la cámara, la pantalla, la
- * que sea—, y qué capturas componen cada vista.
+ * Dos preguntas y dos salidas (`SALIDAS`: el `.prproj` y OpenFilm). Cuántas
+ * capturas hay —la cámara, la pantalla, la que sea—, y qué capturas componen
+ * cada vista.
  *
  * Cada vista es una fila de cajitas. Encendidas las que la componen, y el orden
  * en que están es el apilado, **de abajo hacia arriba como las pistas de

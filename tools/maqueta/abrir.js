@@ -186,9 +186,7 @@ function levantar(puerto) {
 if (require.main === module) {
     levantar().then(({ url }) => {
         console.log(`Maqueta en ${url}`);
-        console.log('Escenarios: ?e=sin-carpeta | sesiones | preparar | preparar-sin-audio |');
-        console.log('            sin-whisper | en-vivo | toma-abierta | releyendo | sin-audio |');
-        console.log('            terminada | ajustes | diagnostico | iconos');
+        console.log(`Escenarios, con ?e= y juntos con coma: ${ESCENARIOS.join(' | ')}`);
         if (!process.argv.includes('--no-open')) execFile('open', [url]);
     });
 }

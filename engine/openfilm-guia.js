@@ -4,7 +4,8 @@
  *
  * Es la mitad del exportador que habla, y vive aparte porque es lo único de
  * todo esto que se escribe para que lo lea alguien y no una máquina: el agente
- * de OpenFilm abre la carpeta, lee este archivo y arma el primer corte. Recibe
+ * de OpenFilm abre la carpeta, lee este archivo y sigue desde el corte que ya
+ * escribió `openfilm-film.js`. Recibe
  * los mismos datos que se escriben en `clases.json` y no toca el disco, así que
  * se prueba comparando texto.
  *
@@ -71,8 +72,8 @@ function guia(datos) {
         + ' palabra y las tomas que el director marcó, con sus bordes ya en segundos.');
     L.push('');
     L.push(`Son **${clases.length} clase(s)** con **${tomas} toma(s)**, grabadas con`
-        + ` **${capturas.length} captura(s)**. Lo que falta es el video de cada captura y el montaje:`
-        + ' eso es lo que te toca.');
+        + ` **${capturas.length} captura(s)**. El corte en bruto ya está armado; lo que falta es el video`
+        + ' de cada captura y lo que hace que se vea como una clase: eso es lo que te toca.');
     L.push('');
     L.push('Leé este archivo entero antes de escribir nada, y después el skill de OpenFilm que corresponda'
         + ' para editar el film.');
@@ -84,7 +85,8 @@ function guia(datos) {
     // y no como una lista de renglones de largos distintos.
     const enColumna = (izquierda, dice) => `  ${izquierda}${' '.repeat(Math.max(1, 21 - izquierda.length))}${dice}`;
     L.push('```');
-    L.push(enColumna('film.html', 'vacío: el montaje es tuyo, y esto es para que la carpeta abra'));
+    L.push(enColumna('film.html', 'las clases precortadas, en fila (abajo: cómo está armado)'));
+    L.push(enColumna('parts/', 'las anidaciones y la precortada de cada clase'));
     L.push('notas-de-rodaje/');
     L.push(enColumna('clases.json', 'todas las clases y sus tomas, con los tiempos ya en segundos'));
     for (const c of clases.slice(0, 3)) {
@@ -100,8 +102,8 @@ function guia(datos) {
     L.push('```');
     L.push('');
     L.push('Esta carpeta es la del curso: `xml/` es lo que escribió la app al grabar y **no se toca**, y'
-        + ' `Proyecto/`, si está, es un proyecto de Premiere de las mismas clases. Lo que armes vos va al'
-        + ' lado, en `film.html` y `parts/`.');
+        + ' `Proyecto/`, si está, es un proyecto de Premiere de las mismas clases. El montaje vive al'
+        + ' lado, en `film.html` y `parts/`: lo escribió Note Taker, y desde ahí es tuyo.');
     L.push('');
     L.push('**Los tiempos de `clases.json` ya están en segundos**, redondeados a la milésima, que es como'
         + ' OpenFilm los escribe. No hay ninguna cuenta que hacer: cada toma trae su lugar en tres relojes.');
