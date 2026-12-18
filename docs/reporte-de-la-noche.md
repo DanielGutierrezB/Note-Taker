@@ -1,5 +1,12 @@
 # Reporte de la noche del 9 al 10 de noviembre
 
+> Es el reporte de esa noche y no se actualiza: los números (1025 pruebas, la
+> versión de entonces) son los de ese día. Lo que cambió después está en
+> [`notas/`](../notas/), desde la 1.0.0. De «Lo que no hice», dos siguen
+> igual: la firma con *hardened runtime* (`tools/build-pkg.sh` firma ad hoc,
+> sin `--options runtime`, aunque `package.json` diga `hardenedRuntime`) y el
+> glosario en el vivo, que sigue solo en la relectura y en Regenerar.
+
 Hice las fases 5 a 9 del plan, con una revisión de código al final, y los arreglos de esa revisión. Todo está en `main` y subido a GitHub. La suite pasa entera: 1025 pruebas. No generé ningún `.pkg` ni publiqué nada.
 
 Lo que más importa probar en la app de verdad está al final, en «Lo que tenés que probar».

@@ -1,10 +1,12 @@
 'use strict';
 /**
- * ipc/prproj.js — El puente de «Generar .prproj».
+ * ipc/prproj.js — El puente de «Exportar proyecto».
  *
- * Tres puertas: leer la configuración del menú para una carpeta, guardarla, y
- * generar. Generar es la única que pregunta algo —si ya hay un proyecto— y por
- * eso vive en el proceso principal: los diálogos son de acá.
+ * Cuatro puertas: leer la configuración del menú para una carpeta, las pistas
+ * que saldrían con lo elegido, generar el `.prproj` y exportar a OpenFilm.
+ * Generar es la única que pregunta
+ * algo —si ya hay un proyecto— y por eso vive en el proceso principal: los
+ * diálogos son de acá.
  */
 
 const fs = require('fs');

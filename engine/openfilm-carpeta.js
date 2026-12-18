@@ -7,12 +7,11 @@
  * OpenFilm es lo contrario —un proyecto suyo es una carpeta con un `film.html`
  * que se lee como texto— y lo edita un agente que trabaja al lado de la persona.
  *
- * Así que acá no se escribe el montaje sino **lo que hace falta para armarlo**:
- * el audio de cada clase, lo que se dijo palabra por palabra, las tomas con sus
- * bordes ya en segundos, y un `PRIMER-CORTE.md` que le dice al agente qué armar
- * con eso. El `film.html` lo escribe él, que es su trabajo y donde la persona lo
- * va a corregir; si lo escribiera esta app, el primer cambio que hiciera el
- * agente lo pisaría.
+ * Así que acá se escribe el corte ya armado —las secuencias, en
+ * `openfilm-film.js`— y además lo que el agente necesita para seguir desde ahí:
+ * lo que se dijo palabra por palabra al lado de cada audio, las tomas con sus
+ * bordes ya en segundos, y un `PRIMER-CORTE.md` que le cuenta qué hay y qué
+ * falta. Lo que él o la persona editen después no se pisa (`sePuedePisar`).
  *
  * **Los cortes son los mismos que van a Premiere.** El plan sale de
  * `prproj-plan.planear`, que ya decide la franja de cada clase, qué fuente le
@@ -252,13 +251,13 @@ function guionDeLaClase(clase, fuentes) {
 }
 
 /**
- * Arma `<carpeta>/OpenFilm/`.
+ * Escribe el proyecto de OpenFilm en la carpeta del curso misma.
  *
- * **Lo que escribe el agente no se toca.** Exportar otra vez rehace la guía, las
- * notas y los audios, y nada más: `film.html`, `parts/` y lo que la persona haya
- * puesto en `assets/` siguen como estaban. Es la misma razón por la que el
- * `.prproj` pregunta antes de pisarse, resuelta de otra manera: acá lo que se
- * reescribe son datos, no montaje, y el montaje vive en archivos distintos.
+ * **Lo que se editó no se toca.** Exportar otra vez rehace la guía, las notas
+ * de rodaje y los `.vtt`; de `film.html` y `parts/` refresca solo lo que sigue
+ * como lo dejó la app, y lo que la persona haya puesto en `assets/` no se mira.
+ * Es la misma razón por la que el `.prproj` pregunta antes de pisarse, resuelta
+ * archivo por archivo con su huella.
  *
  * @param {object} opciones { carpeta, config, enCurso, avisar }
  * @returns {Promise<{ok, ruta, guia, clases, tomas, avisos, cuenta, error}>}

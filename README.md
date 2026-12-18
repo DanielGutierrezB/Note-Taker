@@ -14,12 +14,18 @@ audio de las cámaras por forma de onda.
 ```
 Zoom / micrófono ──► Note Taker ──► xml/clase.xml ─────────► Premiere
                          │      └─► xml/Audio/clase-1.wav
-                         └────────► Proyecto/curso.prproj ──► Premiere
+                         ├────────► Proyecto/curso.prproj ──► Premiere
+                         └────────► film.html + parts/ ─────► OpenFilm (1.2.0)
 ```
 
 ![En vivo, diseño nuevo: una toma abierta en «Profesor» con el texto de la clase de corrido arriba, y la lista de tomas](docs/capturas/toma-abierta-1180.png)
 
-**Versión actual: 1.1.1** · [descargas](https://github.com/DanielGutierrezB/Note-Taker/releases/latest) · [qué cambió en cada versión](notas/)
+**Versión publicada: 1.1.1** · [descargas](https://github.com/DanielGutierrezB/Note-Taker/releases/latest) · [qué cambió en cada versión](notas/)
+
+Este README describe lo que hay en `main`, que ya trae lo de la **1.2.0**
+todavía sin publicar: **Exportar proyecto**, con la salida a OpenFilm al lado
+del `.prproj` ([sus notas](notas/1.2.0.md)). La 1.1.1 instalada exporta solo el
+`.prproj`.
 
 ## Qué hace
 
@@ -44,8 +50,9 @@ Zoom / micrófono ──► Note Taker ──► xml/clase.xml ─────�
   toma, para retomar con la pantalla como estaba.
 - **El proyecto de la carpeta, para dos editores.** Un `.prproj` con las
   capturas, cada vista anidada o suelta, una precortada por clase y su versión
-  sin cortar; o la carpeta con la que el agente de **OpenFilm** arma el primer
-  corte, con el transcript palabra por palabra y los cortes ya en segundos.
+  sin cortar; o, desde la 1.2.0, la misma carpeta abierta como proyecto de
+  **OpenFilm**, con las secuencias ya cortadas, el transcript palabra por
+  palabra y los cortes en segundos para su agente.
 - **Dos diseños.** El nuevo, que es el de fábrica —texto grande, vertical u
   horizontal, tamaño de letra a mano, búsqueda con ⌘F y una línea que dice si
   el texto va al día—, y el clásico.
@@ -1177,16 +1184,17 @@ plantilla.
 
 ## Exportar para OpenFilm
 
-La otra salida del mismo panel. [OpenFilm](https://openfilm.dev) es un editor de
-vídeo donde el montaje lo hace un agente al lado de la persona, y un proyecto
-suyo no es un archivo cerrado como el `.prproj` sino **una carpeta con un
-`film.html`**: HTML que dice qué clip entra cuándo, que se lee y se escribe como
-texto.
+La otra salida del mismo panel, nueva en la 1.2.0. [OpenFilm](https://openfilm.dev)
+es un editor de vídeo donde el montaje lo hace un agente al lado de la persona, y
+un proyecto suyo no es un archivo cerrado como el `.prproj` sino **una carpeta
+con un `film.html`**: HTML que dice qué clip entra cuándo, que se lee y se
+escribe como texto.
 
-Eso cambia qué tiene sentido exportar. Un `.prproj` se entrega armado porque lo
-abre un programa; acá lo que se entrega es **con qué armarlo**, y el montaje lo
-escribe el agente, que es su trabajo y donde la persona lo va a corregir. Si la
-app escribiera el `film.html`, el primer cambio del agente lo pisaría.
+Se entrega igual de armado que el `.prproj` —las mismas anidaciones y los mismos
+cortes— y además con lo que el agente necesita para seguir desde ahí: lo que se
+dijo palabra por palabra, las tomas en segundos y una guía con los números de
+esta carpeta. Lo que él o la persona editen después no se pisa al volver a
+exportar.
 
 ![El panel después de exportar a OpenFilm: el pie dice qué quedó y qué hacer con eso](docs/capturas/openfilm-listo-1180.png)
 
@@ -1231,7 +1239,13 @@ encendido en dos pistas a la vez.
 **Lo que se edite no se pisa.** Al escribir cada secuencia se anota su huella en
 `notas-de-rodaje/secuencias.json`; al volver a exportar se refrescan las que
 siguen igual que como quedaron y se dejan las que cambiaron, con un aviso que las
-nombra. Borrar una la devuelve con los cortes de hoy.
+nombra. Un `film.html` que ya estaba y que la app no anotó —de otra herramienta,
+o del agente— tampoco se toca. Borrar una secuencia la devuelve con los cortes de
+hoy. Es la misma pregunta que el `.prproj` resuelve con un diálogo —¿se
+reemplaza lo que ya está?— resuelta archivo por archivo.
+
+Las notas de rodaje, la guía y los `.vtt` sí se reescriben en cada exportación:
+son datos que salen de los sidecars, y `xml/` es de donde sale todo.
 
 Primero esto escribía una subcarpeta `OpenFilm/` con el audio adentro, y tenía
 dos costos. Uno a la vista: en OpenFilm había que abrir la subcarpeta, y quien
@@ -1282,9 +1296,7 @@ los clips apunten directo al vídeo de la cámara con el desfase ya sumado.
 **Lo único que falta es el vídeo de cada captura**, que la app no tiene: se
 suelta en su anidación y se sincroniza ahí una vez, contra la onda del audio de
 referencia, y con eso queda sincronizado el curso entero. Es lo mismo que se hace
-en Premiere, y la guía se lo pide al agente con los números de cada clase. Es la misma pregunta que el `.prproj` resuelve con un diálogo —¿se
-reemplaza lo que ya está?— resuelta de otra manera: acá el montaje vive en
-archivos distintos de los datos.
+en Premiere, y la guía se lo pide al agente con los números de cada clase.
 
 Lo que el formato de OpenFilm sí tiene y Premiere no es que **una vista anidada,
 una precortada y la clase entera son todas films**, y un film puede ser clip de
@@ -1579,28 +1591,41 @@ node tools/maqueta/abrir.js    # la interfaz de verdad, con datos falsos
 ```
 
 Los criterios de aceptación están escritos como números en `tools/auditar.js`, y
-lo que no los cumple sale con código 1. **Sobre los 28 escenarios** a 900, 1180
-y 1440 px, que es todo lo que una persona puede llegar a ver: también los
-vacíos y los de error, que son los que se escriben con menos cuidado y los que
-más se leen cuando algo salió mal. La lista salía a mano en cada herramienta y
-tenía 19 de 39; ahora las cuatro la sacan del mismo catálogo
-(`SE_HACEN` en `tools/maqueta/doble.js`), y `tests/maqueta.test.js` comprueba
+lo que no los cumple sale con código 1. **Sobre los 31 escenarios** a 900, 1180
+y 1440 px —93 vistas—, que es todo lo que una persona puede llegar a ver: también
+los vacíos y los de error, que son los que se escriben con menos cuidado y los
+que más se leen cuando algo salió mal. La lista salía a mano en cada herramienta
+y había derivado; ahora las cuatro la sacan del mismo catálogo
+(`SE_HACEN` en `tools/maqueta/doble.js`, 32 nombres: la auditoría salta la hoja
+de iconos, que no es una pantalla), y `tests/maqueta.test.js` comprueba
 que ninguna se la invente aparte —y que cada escenario tenga su propia parada en
 el guion, porque uno que no se nombra en ningún sitio sigue de largo y la
 herramienta fotografía, mide y audita otra pantalla creyendo que es esa.
 
+Medido el 18/12/2026 sobre `main`:
+
 | | |
 |---|---|
 | textos por debajo de AA | **0** |
-| el peor contraste | **4.6:1** |
-| controles apagados, exentos de AA | **15**, declarados uno por uno |
-| tamaños de letra pintados a la vez | **5** (13/12/11 + los dos grandes) |
-| controles por debajo de 24×24 | **0** de 2775 |
+| el peor contraste | **4.65:1** |
+| controles apagados, exentos de AA | hasta **2** por vista: un botón apagado tiene que verse apagado |
+| tamaños de letra pintados a la vez | hasta **9** (la vara pide 13/12/11 + los dos grandes) |
+| controles por debajo de 24×24 | **17** de 2853 |
 | texto pintado fuera de su caja | **0** |
 | solapes | **0** |
 | botones sin un hover que diga qué hacen | **0** |
-| fila de toma plegada | **32 px** |
-| cromo fijo en la pantalla más cargada | **16,8 %** |
+| fila de toma plegada | **32,5 px** |
+| cromo fijo en la pantalla más cargada | **16,5 %** |
+
+**Hoy `auditar.js` no pasa**, y no por el contraste. La vara de tamaños es la
+del diseño clásico —tres voces de 13/12/11 más el timecode y el escalón de 18—,
+y el nuevo, que es el de fábrica desde la 1.0.0, pinta el texto de la clase a 19
+px y suma otros tamaños (20, 16, 15, 14, 10 px) en todas las pantallas, así que
+las 93 vistas quedan fuera de la vara por eso. Aparte de los tamaños quedan dos
+blancos chicos: el botón de recargar de un rótulo de la barra
+(`.rotulo-recargar`, 22×24) en las pantallas de en vivo a 900 px, y una casilla de 13×13
+en Ajustes. `medir-botones.js` sí pasa entero: 2634 cajas, ninguna con
+problemas.
 
 La maqueta (`tools/maqueta/`) es el HTML y el CSS de verdad con datos falsos:
 acá adentro no hay ni una línea de interfaz duplicada. Lo único que se falsea
@@ -1707,13 +1732,29 @@ una miniatura en `data:` se dibuje. Las reglas que sí se leen —una foto por
 toma, fuera del XML, la ruta comprobada antes de abrirla— están en
 `tests/foto-del-out.test.js` y en `tests/referencias.test.js`.
 
+Y unas más, cada una para una pregunta:
+
+| herramienta | qué contesta |
+|---|---|
+| `node tools/estres-2h.js [--horas=2]` | dos horas de clase por el motor con un Whisper de mentira: si las pasadas se alargan, si crece la memoria, y si el XML y el sidecar salen enteros. Sale con error si encuentra algo |
+| `node tools/banco-pasada.js <clase.wav>` | cuánto cuesta una pasada del vivo con el `whisper-server` de verdad, y si un cambio de velocidad cambia el texto (`--recorte`, `--relectura --glosario=…`) |
+| `node tools/probar-rotulos.js` | que los rótulos de la barra —idioma y cámara— agarren un clic lento de persona aunque la barra se repinte |
+| `node tools/hacer-icono.js` | el icono de la app, sacado del mismo dibujo que usa la interfaz, a `build/icon.icns` |
+
+`tools/rodecaster-xml.js` no se corre: es el lector del XML que usan las pruebas
+para la ida y la vuelta, y la simulación para comparar contra el XML del
+director.
+
 ### Estructura
 
 ```
 main.js · preload.js     Electron (el motor corre en el proceso principal)
 ipc/grabar.js            el puente de la grabación
-ipc/prproj.js            el del proyecto de Premiere
+ipc/prproj.js            el de Exportar proyecto: el .prproj y la carpeta de OpenFilm
 ipc/referencias.js       el de las fotos del OUT
+ipc/reporte.js           el del botón Report
+ipc/con-diario.js        cada pedido de la ventana, anotado en el diario
+arranque-seguro.js       la app instalada no acepta variables ni depuradores de desarrollo
 engine/
   grabacion.js           la sesión: los relojes y el ciclo de señales
   audio-de-la-sesion.js  la entrada de audio: abrir, cambiarla en medio, reintentar
@@ -1737,12 +1778,17 @@ engine/
   cambios-toma.js        lo que el editor cambia a mano, y deshacer
   sesiones-grabadas.js   listar, renombrar, borrar y reanudar
   referencias.js         las fotos del OUT en el disco, al lado de las notas
+  ajustes.js             las preferencias, fuera de la carpeta del curso
+  glosario.js · idiomas.js  lo que Whisper tiene que escribir bien, y en qué idioma
+  dependencias.js        lo que la app necesita, y cómo instalarlo
+  updates.js             si hay una versión nueva, y cómo bajarla
+  registro.js · reporte.js  el diario, y el .zip del botón Report
   workspace.js           dónde escribe la app, y la escritura atómica
   paths.js               dónde están ffmpeg y whisper en esta máquina
 src/js/
   app.js                 el cableado: qué pantalla sigue a cuál
   pantalla-*.js          Sesiones · Preparar · En vivo · Cierre
-  panel-prproj.js        el menú del proyecto de Premiere
+  panel-prproj.js        el panel de Exportar proyecto, con sus dos salidas
   tema.js                el diseño clásico o el nuevo, la distribución y la letra
   estados.js             el vocabulario de estados, en un solo sitio
   formato.js             el timecode, que tiene que dar lo mismo que el XML
@@ -1825,7 +1871,9 @@ Privacidad y seguridad.
 de verdad, y sus XML y sus proyectos se abren en Premiere Pro 2026. Lo que se
 reporta grabando entra en la versión siguiente: lo que cambió en cada una está
 en [`notas/`](notas/) y en los
-[releases](https://github.com/DanielGutierrezB/Note-Taker/releases).
+[releases](https://github.com/DanielGutierrezB/Note-Taker/releases). La 1.2.0
+—Exportar proyecto y la salida a OpenFilm— está en `main` con sus notas
+escritas, y todavía no se publicó.
 
 Cómo se comprueba que una versión no rompe lo que andaba:
 
